@@ -199,7 +199,7 @@ const handleSubmit = async (e) => {
             <a href="mailto:gchrisevan7@gmail.com" aria-label="Email" className="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-white/10 transition-colors">
               <Mail className="w-4 h-4" />
             </a>
-            <a href="https://linkedin.com/in/chris-evan-gnaore-b23064201" target="_blank" rel="noreferrer" aria-label="LinkedIn" className="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-white/10 transition-colors">
+            <a href="https://www.linkedin.com/in/chris-evan-gnaor%C3%A9-b23064201" target="_blank" rel="noreferrer" aria-label="LinkedIn" className="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-white/10 transition-colors">
               <Linkedin className="w-4 h-4" />
             </a>
             <a href="https://github.com" target="_blank" rel="noreferrer" aria-label="GitHub" className="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-white/10 transition-colors">
@@ -252,7 +252,7 @@ const handleSubmit = async (e) => {
           </div>
 
           <div className="flex items-center gap-4 text-slate-500 dark:text-slate-400">
-            <a href="https://linkedin.com/in/chris-evan-gnaore-b23064201" target="_blank" rel="noreferrer" className="hover:text-indigo-500 dark:hover:text-indigo-400">
+            <a href="https://www.linkedin.com/in/chris-evan-gnaor%C3%A9-b23064201" target="_blank" rel="noreferrer" className="hover:text-indigo-500 dark:hover:text-indigo-400">
               <Linkedin className="w-5 h-5" />
             </a>
             <a href="https://github.com" target="_blank" rel="noreferrer" className="hover:text-indigo-500 dark:hover:text-indigo-400">
@@ -450,7 +450,7 @@ const handleSubmit = async (e) => {
           </div>
           <div className="flex items-center gap-3 mt-8">
             <a
-              href="https://linkedin.com/in/chris-evan-gnaore-b23064201"
+              href="https://www.linkedin.com/in/chris-evan-gnaor%C3%A9-b23064201"
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-2 text-sm rounded-full border border-slate-300 dark:border-white/20 px-4 py-2 hover:border-indigo-400 dark:hover:border-indigo-400 transition-colors"
@@ -518,3 +518,4 @@ const handleSubmit = async (e) => {
     </div>
   );
 }
+
