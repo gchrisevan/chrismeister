@@ -150,10 +150,30 @@ export default function Portfolio() {
   const [sent, setSent] = useState(false);
   const [form, setForm] = useState({ email: "", message: "" });
 
-  const handleSubmit = (e) => {
+  const [sending, setSending] = useState(false);
+const [error, setError] = useState(false);
+
+const handleSubmit = async (e) => {
     e.preventDefault();
-    setSent(true);
-  };
+    setSending(true);
+    setError(false);
+    try {
+      const res = await fetch("https://formspree.io/f/xaqrgeog", {
+        method: "POST",
+        headers: { Accept: "application/json" },
+        body: new FormData(e.target),
+      });
+      if (res.ok) {
+        setSent(true);
+      } else {
+        setError(true);
+      }
+    } catch (err) {
+      setError(true);
+    } finally {
+      setSending(false);
+    }
+};
 
   return (
     <div className="min-h-screen bg-white text-slate-900 dark:bg-[#0b0b16] dark:text-slate-100 transition-colors">
@@ -461,24 +481,26 @@ export default function Portfolio() {
             <>
               <label className="block text-sm font-medium mb-1.5" htmlFor="email">Email</label>
               <input
-                id="email"
-                type="email"
-                required
-                value={form.email}
-                onChange={(e) => setForm({ ...form, email: e.target.value })}
-                placeholder="votre@email.com"
-                className="w-full rounded-lg border border-slate-300 dark:border-white/15 bg-transparent px-4 py-2.5 text-sm mb-5 focus:outline-none focus:ring-2 focus:ring-indigo-400"
-              />
+  id="email"
+  name="email"
+  type="email"
+  required
+  value={form.email}
+  onChange={(e) => setForm({ ...form, email: e.target.value })}
+  placeholder="votre@email.com"
+  className="w-full rounded-lg border border-slate-300 dark:border-white/15 bg-transparent px-4 py-2.5 text-sm mb-5 focus:outline-none focus:ring-2 focus:ring-indigo-400"
+/>
               <label className="block text-sm font-medium mb-1.5" htmlFor="message">Message</label>
               <textarea
-                id="message"
-                required
-                rows={5}
-                value={form.message}
-                onChange={(e) => setForm({ ...form, message: e.target.value })}
-                placeholder="Parlez-moi de votre projet..."
-                className="w-full rounded-lg border border-slate-300 dark:border-white/15 bg-transparent px-4 py-2.5 text-sm mb-6 focus:outline-none focus:ring-2 focus:ring-indigo-400 resize-none"
-              />
+  id="message"
+  name="message"
+  required
+  rows={5}
+  value={form.message}
+  onChange={(e) => setForm({ ...form, message: e.target.value })}
+  placeholder="Parlez-moi de votre projet..."
+  className="w-full rounded-lg border border-slate-300 dark:border-white/15 bg-transparent px-4 py-2.5 text-sm mb-6 focus:outline-none focus:ring-2 focus:ring-indigo-400 resize-none"
+/>
               <button
                 type="submit"
                 className="w-full rounded-full bg-gradient-to-r from-indigo-500 to-violet-500 text-white py-3 text-sm font-medium hover:opacity-90 transition-opacity"
