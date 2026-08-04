@@ -62,9 +62,9 @@ const SERVICES = [
   },
 ];
 
-const STATS = [
+const stats = [
   { value: "2+", label: "ans d'expérience" },
-  { value: "10+", label: "projets livrés" },
+  { value: "1", label: "projet livré" },
   { value: "3", label: "employeurs successifs" },
   { value: "1", label: "SaaS fondé" },
 ];
@@ -80,7 +80,7 @@ const STACK = [
   },
   {
     title: "Outils & environnement",
-    items: ["Git / GitLab / GitHub", "WampServer / XAMPP", "VS Code", "PowerShell"],
+    items: ["Git / GitLab / GitHub", "WampServer", "VS Code", "PowerShell"],
   },
   {
     title: "Design & process",
