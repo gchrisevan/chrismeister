@@ -326,7 +326,7 @@ const handleSubmit = async (e) => {
           </p>
         </div>
         <div className="grid grid-cols-2 gap-4">
-          {STATS.map((s) => (
+          {stats.map((s) => (
             <div key={s.label} className="rounded-2xl border border-slate-200 dark:border-white/10 p-6 bg-white dark:bg-white/[0.02]">
               <p className="text-3xl font-semibold bg-gradient-to-r from-indigo-500 to-violet-500 bg-clip-text text-transparent">
                 {s.value}
