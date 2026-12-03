@@ -1,5 +1,131 @@
+"use client";
 
+import { useState } from "react";
+import {
+  ArrowDown, ArrowRight, ArrowUpRight, BriefcaseBusiness, Code2, Database,
+  Github, GraduationCap, Linkedin, Mail, MapPin, Menu, MonitorSmartphone,
+  Phone, ShieldCheck, X, Workflow, Wrench, ExternalLink
+} from "lucide-react";
 
+const NAV = [
+  ["À propos", "#apropos"], ["Compétences", "#competences"],
+  ["Expérience", "#experience"], ["Projets", "#projets"],
+  ["Formation", "#formation"], ["Contact", "#contact"],
+];
+
+const skills = [
+  { title: "Développement frontend", icon: MonitorSmartphone, items: ["HTML5", "CSS3", "JavaScript", "Bootstrap", "Responsive design"] },
+  { title: "Développement backend", icon: Code2, items: ["PHP", "Laravel", "Blade", "API REST", "PDO"] },
+  { title: "Données & conception", icon: Database, items: ["MySQL", "SQL", "Modélisation de bases de données", "Conception applicative"] },
+  { title: "Outils & méthodes", icon: Workflow, items: ["Git", "GitHub", "GitLab", "VS Code", "WampServer", "Documentation technique"] },
+];
+
+const experiences = [
+  {
+    period: "Avril 2025 — Aujourd’hui",
+    role: "Chargé de gestion des souscriptions et de la production",
+    company: "MAECI — Mutuelle Autonome des Enseignants de Côte d’Ivoire",
+    points: [
+      "Traitement et suivi des dossiers de souscription et des adhésions.",
+      "Mise à jour et contrôle des informations des adhérents.",
+      "Participation aux activités de production et à la gestion administrative.",
+    ],
+  },
+  {
+    period: "Février 2024 — Avril 2025",
+    role: "Développeur & technicien de maintenance informatique",
+    company: "MAECI — Mutuelle Autonome des Enseignants de Côte d’Ivoire",
+    points: [
+      "Développement et maintenance d’applications de gestion internes.",
+      "Assistance technique aux utilisateurs et dépannage informatique.",
+      "Contribution à l’amélioration des outils et procédures numériques.",
+    ],
+  },
+  {
+    period: "2025 — Aujourd’hui · Activité entrepreneuriale",
+    role: "Fondateur & développeur principal",
+    company: "Chrismaney",
+    points: [
+      "Conception et développement d’une plateforme SaaS de gestion pour les communautés religieuses.",
+      "Développement des fonctionnalités métier, de la gestion des abonnements et des paiements.",
+      "Déploiement et évolution de la solution en production.",
+    ],
+  },
+  {
+    period: "Septembre 2022 — Décembre 2022",
+    role: "Stagiaire en informatique",
+    company: "Ministère de la Culture et de la Francophonie",
+    points: [
+      "Installation et configuration de postes informatiques.",
+      "Assistance aux utilisateurs et maintenance de premier niveau.",
+    ],
+  },
+];
+
+const projects = [
+  {
+    number: "01",
+    category: "Produit SaaS · En production",
+    title: "Chrismaney",
+    description: "Plateforme SaaS de gestion destinée aux communautés religieuses : espaces membre et administration, membres, groupes, événements, dons, cotisations et abonnements.",
+    stack: ["Laravel", "PHP", "MySQL", "Blade", "API REST"],
+    images: [
+      { src: "/images/projects/chrismaney-admin.png", alt: "Tableau de bord d’administration Chrismaney" },
+      { src: "/images/projects/chrismaney-member.png", alt: "Espace membre Chrismaney" },
+    ],
+    role: "Fondateur et développeur principal",
+    url: "https://chrismaney.com/",
+    cta: "Visiter la plateforme",
+    featured: true,
+  },
+  {
+    number: "02",
+    category: "Marketplace · Application web",
+    title: "Chez-Vous",
+    description: "Marketplace de mise en relation entre clients et techniciens pour les services de dépannage et les interventions à domicile.",
+    stack: ["Laravel", "PHP", "MySQL", "JavaScript"],
+    images: [
+      { src: "/images/projects/chez-vous-dashboard.png", alt: "Tableau de bord client Chez-Vous" },
+      { src: "/images/projects/chez-vous-interventions.png", alt: "Liste des interventions Chez-Vous" },
+      { src: "/images/projects/chez-vous-request.png", alt: "Formulaire de demande de dépannage Chez-Vous" },
+    ],
+    role: "Conception et développement de l’application",
+    url: "https://chezvous.chrismaney.com/",
+    cta: "Visiter la plateforme",
+  },
+  {
+    number: "03",
+    category: "Application métier · Gestion RH",
+    title: "Application de Gestion RH",
+    description: "Application web de gestion administrative des ressources humaines, avec un module de demandes d’absence et un suivi des dossiers des employés.",
+    stack: ["PHP", "MySQL", "HTML", "CSS", "JavaScript", "Bootstrap"],
+    images: [
+      { src: "/images/projects/rh-absence-list.png", alt: "Tableau des demandes d’absence de l’application RH" },
+      { src: "/images/projects/rh-absence-form.png", alt: "Formulaire de demande d’absence de l’application RH" },
+    ],
+    role: "Développement et maintenance de l’application",
+  },
+];
+
+function Eyebrow({ children }) {
+  return <p className="mb-4 text-xs font-semibold uppercase tracking-[.24em] text-violet-300">{children}</p>;
+}
+
+export default function Portfolio() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [sent, setSent] = useState(false);
+  const [error, setError] = useState(false);
+
+  async function handleSubmit(event) {
+    event.preventDefault();
+    setSending(true);
+    setError(false);
+    try {
+      const response = await fetch("https://formspree.io/f/xaqrgeog", {
+        method: "POST",
+        headers: { Accept: "application/json" },
+        body: new FormData(event.currentTarget),
       });
       if (!response.ok) throw new Error("Envoi impossible");
       setSent(true);
@@ -128,4 +254,6 @@
       </section>
 
       <footer className="relative z-10 border-t border-white/[.07] px-5 py-8 text-center text-xs text-slate-600">© {new Date().getFullYear()} GNAORE Chris Evan Amoa — Développeur Web & Logiciel</footer>
-
+    </main>
+  );
+}
