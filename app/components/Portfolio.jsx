@@ -100,7 +100,6 @@ const projects = [
     description: "Application web de gestion administrative des ressources humaines, avec un module de demandes d’absence et un suivi des dossiers des employés.",
     stack: ["PHP", "MySQL", "HTML", "CSS", "JavaScript", "Bootstrap"],
     images: [
-      { src: "/images/projects/rh-absence-list.png", alt: "Tableau des demandes d’absence de l’application RH" },
       { src: "/images/projects/rh-absence-form.png", alt: "Formulaire de demande d’absence de l’application RH" },
     ],
     role: "Développement et maintenance de l’application",
