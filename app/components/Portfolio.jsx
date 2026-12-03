@@ -137,7 +137,7 @@ export default function Portfolio() {
   }
 
   return (
-    <main className="min-h-screen overflow-hidden bg-[#080811] text-slate-100 selection:bg-violet-500/30">
+    <main className="min-h-screen overflow-x-clip bg-[#080811] text-slate-100 selection:bg-violet-500/30">
       <div className="pointer-events-none fixed inset-0 -z-0 bg-[radial-gradient(ellipse_at_15%_5%,rgba(91,53,180,.18),transparent_38%),radial-gradient(ellipse_at_90%_35%,rgba(49,46,129,.14),transparent_36%)]" />
       <header className="sticky top-0 z-50 border-b border-white/[.07] bg-[#080811]/85 backdrop-blur-xl">
         <div className="mx-auto flex h-[76px] max-w-7xl items-center justify-between px-5 sm:px-8">
