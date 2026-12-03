@@ -215,11 +215,29 @@ export default function Portfolio() {
         <Eyebrow>Réalisations sélectionnées</Eyebrow><h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">Des projets concrets, de l’idée à l’application.</h2><p className="mt-4 max-w-2xl leading-7 text-slate-400">Trois réalisations qui illustrent mon expérience en développement d’applications web et de solutions de gestion.</p>
         <div className="mt-12 grid gap-6 lg:grid-cols-2">
           {projects.map(p=><article key={p.number} className={`group overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-white/[.06] to-white/[.015] transition hover:border-violet-400/30 ${p.featured?"lg:col-span-2":""}`}>
-            <div className="grid gap-3 bg-black/20 p-3 sm:grid-cols-2">
-              {p.images.map((image,i)=><div key={image.src} className={`overflow-hidden rounded-2xl border border-white/10 bg-[#11111d] ${p.featured && i===0 ? "sm:col-span-2" : ""}`}>
-                <img src={image.src} alt={image.alt} loading="lazy" className={`w-full object-cover object-top transition duration-500 group-hover:scale-[1.015] ${p.featured && i===0 ? "max-h-[390px]" : "max-h-[270px]"}`} />
-              </div>)}
-            </div>
+            
+<div className="grid gap-3 bg-black/20 p-3 sm:grid-cols-2">
+  {p.images.map((image, i) => (
+    <a
+      key={image.src}
+      href={image.src}
+      target="_blank"
+      rel="noreferrer"
+      aria-label={`Afficher la capture originale : ${image.alt}`}
+      className={`block overflow-hidden rounded-2xl border border-white/10 bg-[#11111d] ${
+        p.featured && i === 0 ? "sm:col-span-2" : ""
+      }`}
+    >
+      <img
+        src={image.src}
+        alt={image.alt}
+        loading="lazy"
+        className="block h-auto w-full object-contain blur-0 filter-none"
+      />
+    </a>
+  ))}
+</div>
+
             <div className="p-7 sm:p-9">
               <div className="flex items-start justify-between gap-4"><span className="text-xs font-semibold tracking-[.18em] text-violet-300">{p.number} / {p.category}</span>{p.url&&<a href={p.url} target="_blank" rel="noreferrer" aria-label={`Ouvrir ${p.title}`} className="rounded-full border border-white/10 p-2 text-slate-400 transition group-hover:border-violet-300/40 group-hover:text-violet-200"><ExternalLink size={17}/></a>}</div>
               <h3 className="mt-5 text-2xl font-semibold sm:text-3xl">{p.title}</h3>
