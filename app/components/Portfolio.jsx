@@ -215,29 +215,25 @@ export default function Portfolio() {
         <Eyebrow>Réalisations sélectionnées</Eyebrow><h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">Des projets concrets, de l’idée à l’application.</h2><p className="mt-4 max-w-2xl leading-7 text-slate-400">Trois réalisations qui illustrent mon expérience en développement d’applications web et de solutions de gestion.</p>
         <div className="mt-12 grid gap-6 lg:grid-cols-2">
           {projects.map(p=><article key={p.number} className={`group overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-white/[.06] to-white/[.015] transition hover:border-violet-400/30 ${p.featured?"lg:col-span-2":""}`}>
-            
-<div className="grid gap-3 bg-black/20 p-3 sm:grid-cols-2">
-  {p.images.map((image, i) => (
-    <a
-      key={image.src}
-      href={image.src}
-      target="_blank"
-      rel="noreferrer"
-      aria-label={`Afficher la capture originale : ${image.alt}`}
-      className={`block overflow-hidden rounded-2xl border border-white/10 bg-[#11111d] ${
-        p.featured && i === 0 ? "sm:col-span-2" : ""
-      }`}
-    >
-      <img
-        src={image.src}
-        alt={image.alt}
-        loading="lazy"
-        className="block h-auto w-full object-contain blur-0 filter-none"
-      />
-    </a>
-  ))}
-</div>
-
+            <div className="grid gap-3 bg-black/20 p-3 sm:grid-cols-2">
+              {p.images.map((image, i) => (
+                <a
+                  key={image.src}
+                  href={image.src}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`Afficher la capture originale : ${image.alt}`}
+                  className={`block overflow-hidden rounded-2xl border border-white/10 bg-[#11111d] ${p.featured && i === 0 ? "sm:col-span-2" : ""}`}
+                >
+                  <img
+                    src={image.src}
+                    alt={image.alt}
+                    loading="lazy"
+                    className="block h-auto w-full object-contain blur-0 filter-none"
+                  />
+                </a>
+              ))}
+            </div>
             <div className="p-7 sm:p-9">
               <div className="flex items-start justify-between gap-4"><span className="text-xs font-semibold tracking-[.18em] text-violet-300">{p.number} / {p.category}</span>{p.url&&<a href={p.url} target="_blank" rel="noreferrer" aria-label={`Ouvrir ${p.title}`} className="rounded-full border border-white/10 p-2 text-slate-400 transition group-hover:border-violet-300/40 group-hover:text-violet-200"><ExternalLink size={17}/></a>}</div>
               <h3 className="mt-5 text-2xl font-semibold sm:text-3xl">{p.title}</h3>
@@ -248,7 +244,7 @@ export default function Portfolio() {
             </div>
           </article>)}
         </div>
-        <p className="mt-5 text-xs leading-6 text-slate-600">Les interfaces présentées sont des captures de démonstration. Certaines données de comptes ont été masquées pour préserver la confidentialité.</p>
+        <p className="mt-5 text-xs leading-6 text-slate-600">Les images présentées sont des captures d’écran des interfaces des applications. Cliquez sur une capture pour l’afficher en taille originale.</p>
       </section>
 
       <section id="formation" className="relative z-10 border-y border-white/[.06] bg-white/[.015]">
