@@ -1,521 +1,131 @@
-"use client";
 
-import React, { useState } from "react";
-import {
-  Github,
-  Linkedin,
-  Mail,
-  Phone,
-  MapPin,
-  ArrowRight,
-  Code2,
-  Cloud,
-  Church,
-  Terminal,
-  ChevronRight,
-  ExternalLink,
-  Users,
-  CalendarDays,
-  Database,
-  Accessibility,
-  Menu,
-  X,
-} from "lucide-react";
 
-/**
- * Portfolio — GNAORE Chris Evan Amoa
- * Développeur Full-Stack & Fondateur de Chrismaney
- *
- * Stack réelle (adaptée depuis le CV) :
- * PHP / Laravel / MySQL / JavaScript / HTML5 / CSS3 / Bootstrap / Git
- *
- * Signature visuelle : une "carte terminal" dans le hero qui affiche
- * le profil comme un objet JSON qu'on découvre en train de s'écrire —
- * clin d'œil direct au métier (le code comme carte de visite).
- */
-
-const NAV_LINKS = [
-  { label: "Services", href: "#services" },
-  { label: "À propos", href: "#apropos" },
-  { label: "Stack", href: "#stack" },
-  { label: "Chrismaney", href: "#chrismaney" },
-  { label: "Expérience", href: "#experience" },
-  { label: "Projets", href: "#projets" },
-  { label: "Contact", href: "#contact" },
-];
-
-const SERVICES = [
-  {
-    icon: Code2,
-    title: "Développement Web",
-    text: "Sites vitrines, applications de gestion et interfaces sur mesure, pensés pour durer et faciles à maintenir.",
-  },
-  {
-    icon: Cloud,
-    title: "SaaS & Cloud",
-    text: "Conception et déploiement de produits SaaS multi-clients, de l'architecture à la mise en production.",
-  },
-  {
-    icon: Church,
-    title: "Solutions Église",
-    text: "Logiciels spécialisés pour communautés religieuses : membres, dons, événements, cultes — tout au même endroit.",
-  },
-];
-
-const stats = [
-  { value: "2+", label: "ans d'expérience" },
-  { value: "1", label: "projet livré" },
-  { value: "3", label: "employeurs successifs" },
-  { value: "1", label: "SaaS fondé" },
-];
-
-const STACK = [
-  {
-    title: "Frontend",
-    items: ["HTML5", "CSS3", "JavaScript", "Bootstrap", "Blade (Laravel)"],
-  },
-  {
-    title: "Backend",
-    items: ["PHP (procédural & POO)", "Laravel 10", "API REST", "MySQL", "PDO"],
-  },
-  {
-    title: "Outils & environnement",
-    items: ["Git / GitLab / GitHub", "WampServer", "VS Code", "PowerShell"],
-  },
-  {
-    title: "Design & process",
-    items: ["Conception de bases de données", "Responsive design", "Documentation & procédures", "Support & formation utilisateurs"],
-  },
-];
-
-const CHRISMANEY_FEATURES = [
-  { icon: Users, title: "Gestion des membres", text: "Fiches, rôles, historique et suivi de chaque adhérent." },
-  { icon: CalendarDays, title: "Événements & cultes", text: "Planification, présence et communication en un clic." },
-  { icon: Database, title: "Base de données centralisée", text: "Multi-églises, cloisonnée et sécurisée par conception." },
-  { icon: Accessibility, title: "Accessibilité", text: "Pensé pour des utilisateurs de tous niveaux techniques." },
-];
-
-const EXPERIENCE = [
-  {
-    period: "2025 — Présent",
-    role: "Fondateur & Développeur principal",
-    org: "Chrismaney (SaaS)",
-    text: "Conception et développement d'une plateforme multi-tenant de gestion d'église : abonnements, paiements, tableau de bord Super Admin.",
-  },
-  {
-    period: "Avril 2025 — Présent",
-    role: "Chargé de la gestion des souscriptions et de la production",
-    org: "MAECI — Mutuelle Autonome des Enseignants de Côte d'Ivoire",
-    text: "Traitement des dossiers de souscription, suivi des adhésions et mise à jour des données de plusieurs milliers d'adhérents.",
-  },
-  {
-    period: "Févr. 2024 — Avril 2025",
-    role: "Développeur & Technicien de maintenance",
-    org: "MAECI",
-    text: "Développement et maintenance d'applications de gestion, assistance technique et amélioration continue des outils internes.",
-  },
-  {
-    period: "Sept. 2022 — Déc. 2022",
-    role: "Stagiaire école",
-    org: "Ministère de la Culture et de la Francophonie",
-    text: "Installation de postes, support technique et maintenance de base des équipements.",
-  },
-];
-
-const PROJECTS = [
-  {
-    tag: "SaaS B2B",
-    title: "Chrismaney",
-    text: "Plateforme SaaS de gestion d'église : membres, dons, événements, abonnements et paiement automatisé.",
-    stack: ["Laravel", "MySQL", "Blade", "API REST"],
-  },
-  {
-    tag: "Freelance",
-    title: "Application de Gestion RH",
-    text: "Gestion des employés et des absences, génération de documents PDF, authentification des utilisateurs.",
-    stack: ["PHP", "MySQL", "Bootstrap"],
-  },
-];
-
-function SectionEyebrow({ children }) {
-  return (
-    <p className="text-xs font-semibold tracking-[0.2em] uppercase text-indigo-500 dark:text-indigo-400 mb-3">
-      {children}
-    </p>
-  );
-}
-
-export default function Portfolio() {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [sent, setSent] = useState(false);
-  const [form, setForm] = useState({ email: "", message: "" });
-
-  const [sending, setSending] = useState(false);
-const [error, setError] = useState(false);
-
-const handleSubmit = async (e) => {
-    e.preventDefault();
-    setSending(true);
-    setError(false);
-    try {
-      const res = await fetch("https://formspree.io/f/xaqrgeog", {
-        method: "POST",
-        headers: { Accept: "application/json" },
-        body: new FormData(e.target),
       });
-      if (res.ok) {
-        setSent(true);
-      } else {
-        setError(true);
-      }
-    } catch (err) {
+      if (!response.ok) throw new Error("Envoi impossible");
+      setSent(true);
+      event.currentTarget.reset();
+    } catch {
       setError(true);
     } finally {
       setSending(false);
     }
-};
+  }
 
   return (
-    <div className="min-h-screen bg-white text-slate-900 dark:bg-[#0b0b16] dark:text-slate-100 transition-colors">
-      {/* NAV */}
-      <header className="sticky top-0 z-50 backdrop-blur-md bg-white/70 dark:bg-[#0b0b16]/70 border-b border-slate-200/60 dark:border-white/10">
-        <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-          <a href="#top" className="font-semibold tracking-tight text-lg">
-            <span className="bg-gradient-to-r from-indigo-500 to-violet-500 bg-clip-text text-transparent">
-              G.
-            </span>{" "}
-            Chris Evan
-          </a>
-
-          <nav className="hidden md:flex items-center gap-7 text-sm text-slate-600 dark:text-slate-300">
-            {NAV_LINKS.map((l) => (
-              <a key={l.href} href={l.href} className="hover:text-indigo-500 dark:hover:text-indigo-400 transition-colors">
-                {l.label}
-              </a>
-            ))}
+    <main className="min-h-screen overflow-hidden bg-[#080811] text-slate-100 selection:bg-violet-500/30">
+      <div className="pointer-events-none fixed inset-0 -z-0 bg-[radial-gradient(ellipse_at_15%_5%,rgba(91,53,180,.18),transparent_38%),radial-gradient(ellipse_at_90%_35%,rgba(49,46,129,.14),transparent_36%)]" />
+      <header className="sticky top-0 z-50 border-b border-white/[.07] bg-[#080811]/85 backdrop-blur-xl">
+        <div className="mx-auto flex h-[76px] max-w-7xl items-center justify-between px-5 sm:px-8">
+          <a href="#accueil" className="text-lg font-bold tracking-tight"><span className="text-violet-400">G.</span> Chris Evan</a>
+          <nav className="hidden items-center gap-7 lg:flex">
+            {NAV.map(([label, href]) => <a key={href} href={href} className="text-sm text-slate-400 transition hover:text-white">{label}</a>)}
           </nav>
-
-          <div className="hidden md:flex items-center gap-3">
-            <a href="mailto:gchrisevan7@gmail.com" aria-label="Email" className="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-white/10 transition-colors">
-              <Mail className="w-4 h-4" />
-            </a>
-            <a href="https://www.linkedin.com/in/chris-evan-gnaor%C3%A9-b23064201" target="_blank" rel="noreferrer" aria-label="LinkedIn" className="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-white/10 transition-colors">
-              <Linkedin className="w-4 h-4" />
-            </a>
-            <a href="https://github.com" target="_blank" rel="noreferrer" aria-label="GitHub" className="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-white/10 transition-colors">
-              <Github className="w-4 h-4" />
-            </a>
-          </div>
-
-          <button className="md:hidden p-2" onClick={() => setMenuOpen((o) => !o)} aria-label="Menu">
-            {menuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-          </button>
+          <a href="#contact" className="hidden rounded-full border border-violet-400/40 px-5 py-2.5 text-sm font-medium text-violet-200 transition hover:border-violet-300 hover:bg-violet-500/10 sm:inline-flex">Parlons de votre projet <ArrowUpRight size={15} className="ml-2" /></a>
+          <button className="rounded-lg border border-white/10 p-2 lg:hidden" onClick={() => setMenuOpen(!menuOpen)} aria-label="Ouvrir le menu">{menuOpen ? <X /> : <Menu />}</button>
         </div>
-
-        {menuOpen && (
-          <div className="md:hidden border-t border-slate-200 dark:border-white/10 px-6 py-4 flex flex-col gap-4 text-sm">
-            {NAV_LINKS.map((l) => (
-              <a key={l.href} href={l.href} onClick={() => setMenuOpen(false)} className="text-slate-600 dark:text-slate-300">
-                {l.label}
-              </a>
-            ))}
-          </div>
-        )}
+        {menuOpen && <nav className="flex flex-col gap-4 border-t border-white/10 bg-[#0b0b18] px-6 py-5 lg:hidden">{NAV.map(([label, href]) => <a key={href} href={href} onClick={() => setMenuOpen(false)} className="text-sm text-slate-300">{label}</a>)}</nav>}
       </header>
 
-      {/* HERO */}
-      <section id="top" className="max-w-6xl mx-auto px-6 pt-20 pb-24 grid md:grid-cols-2 gap-14 items-center">
-        <div>
-          <p className="text-sm font-medium text-indigo-500 dark:text-indigo-400 mb-4">
-            Développeur Full-Stack & Fondateur SaaS
-          </p>
-          <h1 className="text-4xl md:text-5xl font-semibold tracking-tight leading-[1.1] mb-6">
-            GNAORE Chris Evan Amoa
-          </h1>
-          <p className="text-lg text-slate-600 dark:text-slate-300 mb-8 max-w-md">
-            Transformons ensemble vos idées en solutions digitales innovantes.
-          </p>
-
-          <div className="flex flex-wrap gap-3 mb-8">
-            <a
-              href="#contact"
-              className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-indigo-500 to-violet-500 text-white px-6 py-3 text-sm font-medium hover:opacity-90 transition-opacity"
-            >
-              Discutons ensemble <ArrowRight className="w-4 h-4" />
-            </a>
-            <a
-              href="#chrismaney"
-              className="inline-flex items-center gap-2 rounded-full border border-slate-300 dark:border-white/20 px-6 py-3 text-sm font-medium hover:border-indigo-400 dark:hover:border-indigo-400 transition-colors"
-            >
-              Découvrir Chrismaney
-            </a>
+      <section id="accueil" className="relative z-10 mx-auto grid min-h-[690px] max-w-7xl items-center gap-14 px-5 py-20 sm:px-8 lg:grid-cols-[1.15fr_.85fr] lg:py-28">
+        <div className="animate-fade-up">
+          <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-emerald-400/20 bg-emerald-400/[.07] px-4 py-2 text-xs font-medium text-emerald-300"><span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_12px_#34d399]" /> Développeur Web & Logiciel · Abidjan</div>
+          <Eyebrow>Bienvenue sur mon portfolio</Eyebrow>
+          <h1 className="max-w-3xl text-5xl font-semibold leading-[1.08] tracking-[-.045em] sm:text-6xl xl:text-7xl">Je transforme les idées en <span className="bg-gradient-to-r from-violet-300 via-indigo-300 to-sky-300 bg-clip-text text-transparent">solutions numériques.</span></h1>
+          <p className="mt-7 max-w-2xl text-base leading-8 text-slate-400 sm:text-lg">Je suis <strong className="font-semibold text-white">GNAORE Chris Evan Amoa</strong>, développeur web et logiciel, titulaire d’une Licence en Génie Logiciel. Je conçois des applications métier et des plateformes web adaptées aux besoins concrets des utilisateurs.</p>
+          <p className="mt-3 max-w-xl text-sm leading-7 text-slate-500">Fondateur de Chrismaney, je m’intéresse également à la cybersécurité et à l’Internet des objets (IoT), des domaines dans lesquels je souhaite approfondir mes compétences.</p>
+          <div className="mt-9 flex flex-wrap gap-3">
+            <a href="#projets" className="inline-flex items-center rounded-full bg-gradient-to-r from-violet-600 to-indigo-600 px-6 py-3.5 text-sm font-semibold shadow-lg shadow-violet-950/40 transition hover:-translate-y-0.5 hover:brightness-110">Découvrir mes projets <ArrowRight size={17} className="ml-2" /></a>
+            <a href="#contact" className="inline-flex items-center rounded-full border border-white/15 px-6 py-3.5 text-sm font-semibold text-slate-200 transition hover:border-violet-300/60 hover:bg-white/[.04]">Me contacter</a>
+            <a href="/CV_Chris_Evan_GNAORE.pdf" download className="inline-flex items-center rounded-full border border-violet-400/30 px-6 py-3.5 text-sm font-semibold text-violet-200 transition hover:bg-violet-500/10"><ArrowDown size={16} className="mr-2"/> Télécharger mon CV</a>
           </div>
-
-          <div className="flex items-center gap-4 text-slate-500 dark:text-slate-400">
-            <a href="https://www.linkedin.com/in/chris-evan-gnaor%C3%A9-b23064201" target="_blank" rel="noreferrer" className="hover:text-indigo-500 dark:hover:text-indigo-400">
-              <Linkedin className="w-5 h-5" />
-            </a>
-            <a href="https://github.com" target="_blank" rel="noreferrer" className="hover:text-indigo-500 dark:hover:text-indigo-400">
-              <Github className="w-5 h-5" />
-            </a>
-            <a href="mailto:gchrisevan7@gmail.com" className="hover:text-indigo-500 dark:hover:text-indigo-400">
-              <Mail className="w-5 h-5" />
-            </a>
+          <div className="mt-9 flex items-center gap-5 text-slate-500">
+            <a aria-label="GitHub" href="https://github.com/gchrisevan" target="_blank" rel="noreferrer" className="transition hover:text-violet-300"><Github size={19} /></a>
+            <a aria-label="LinkedIn" href="https://www.linkedin.com/in/chris-evan-gnaor%C3%A9-b23064201" target="_blank" rel="noreferrer" className="transition hover:text-violet-300"><Linkedin size={19} /></a>
+            <a aria-label="Email" href="mailto:gchrisevan7@gmail.com" className="transition hover:text-violet-300"><Mail size={19} /></a>
+            <span className="h-4 w-px bg-white/10" /><span className="text-xs">Disponible pour échanger sur des opportunités</span>
           </div>
         </div>
-
-        {/* Signature element: terminal / JSON card */}
-        <div className="rounded-2xl bg-slate-900 dark:bg-black/40 border border-slate-800 dark:border-white/10 shadow-xl overflow-hidden">
-          <div className="flex items-center gap-2 px-4 py-3 border-b border-slate-800 dark:border-white/10">
-            <span className="w-3 h-3 rounded-full bg-red-400/70" />
-            <span className="w-3 h-3 rounded-full bg-amber-400/70" />
-            <span className="w-3 h-3 rounded-full bg-emerald-400/70" />
-            <span className="ml-3 text-xs text-slate-400 flex items-center gap-1.5">
-              <Terminal className="w-3.5 h-3.5" /> profil.json
-            </span>
+        <div className="relative mx-auto w-full max-w-[440px] animate-fade-up [animation-delay:180ms]">
+          <div className="absolute -inset-5 rounded-[2.5rem] bg-gradient-to-br from-violet-600/25 via-indigo-500/10 to-transparent blur-2xl" />
+          <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-gradient-to-b from-white/[.09] to-white/[.02] p-3 shadow-2xl shadow-black/40">
+            <div className="absolute right-7 top-7 z-10 rounded-full border border-white/15 bg-[#111020]/80 px-3 py-1.5 text-[10px] font-medium tracking-wide text-violet-200 backdrop-blur">GÉNIE LOGICIEL</div>
+            <img src="/images/chris-evan-portrait.png" alt="Portrait professionnel de GNAORE Chris Evan Amoa" className="aspect-[4/5] w-full rounded-[1.5rem] object-cover object-center" />
+            <div className="absolute bottom-7 left-7 right-7 rounded-2xl border border-white/10 bg-[#090914]/85 p-4 backdrop-blur-xl">
+              <p className="text-sm font-semibold text-white">GNAORE Chris Evan Amoa</p>
+              <p className="mt-1 text-xs text-slate-400">Développeur Web & Logiciel · Fondateur de Chrismaney</p>
+            </div>
           </div>
-          <pre className="p-5 text-[13px] leading-relaxed font-mono text-slate-300 overflow-x-auto">
-{`{
-  "nom": "GNAORE Chris Evan Amoa",
-  "role": "Développeur Full-Stack",
-  "fondateur_de": "Chrismaney",
-  "stack": ["PHP", "Laravel", "MySQL", "JS"],
-  "localisation": "Abidjan, Côte d'Ivoire",
-  "disponibilite": "à convenir",
-  "passion": "le code, du problème
-              à la solution"
-}`}
-          </pre>
+          <div className="absolute -bottom-6 -left-7 hidden rounded-2xl border border-violet-300/20 bg-[#111020] px-4 py-3 shadow-xl sm:block"><p className="text-[10px] uppercase tracking-widest text-slate-500">Expérience</p><p className="mt-1 text-xl font-semibold text-white">2+ <span className="text-xs font-normal text-slate-400">ans</span></p></div>
         </div>
+        <a href="#apropos" className="absolute bottom-7 left-1/2 hidden -translate-x-1/2 items-center gap-2 text-xs text-slate-600 transition hover:text-violet-300 lg:flex">Défiler pour découvrir <ArrowDown size={14} /></a>
       </section>
 
-      {/* SERVICES */}
-      <section id="services" className="max-w-6xl mx-auto px-6 py-20">
-        <SectionEyebrow>Ce que je fais</SectionEyebrow>
-        <h2 className="text-3xl font-semibold tracking-tight mb-12">Services</h2>
-        <div className="grid md:grid-cols-3 gap-6">
-          {SERVICES.map((s) => (
-            <div
-              key={s.title}
-              className="group rounded-2xl border border-slate-200 dark:border-white/10 p-7 hover:border-indigo-300 dark:hover:border-indigo-500/50 hover:shadow-lg hover:-translate-y-1 transition-all bg-white dark:bg-white/[0.02]"
-            >
-              <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-indigo-500 to-violet-500 flex items-center justify-center mb-5">
-                <s.icon className="w-5 h-5 text-white" />
-              </div>
-              <h3 className="font-semibold mb-2">{s.title}</h3>
-              <p className="text-sm text-slate-600 dark:text-slate-400">{s.text}</p>
+      <section id="apropos" className="relative z-10 border-y border-white/[.06] bg-white/[.015]">
+        <div className="mx-auto grid max-w-7xl gap-12 px-5 py-24 sm:px-8 lg:grid-cols-[.8fr_1.2fr]">
+          <div><Eyebrow>Mon parcours</Eyebrow><h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">Un profil technique, une approche orientée métier.</h2></div>
+          <div><p className="text-lg leading-8 text-slate-300">Titulaire d’une Licence en Génie Logiciel, j’ai développé une expérience professionnelle dans le développement et la maintenance d’applications, l’assistance informatique et la gestion des souscriptions.</p><p className="mt-5 leading-8 text-slate-400">À la MAECI, j’ai exercé des fonctions techniques avant d’évoluer vers la gestion des souscriptions et de la production. En parallèle, je conçois des solutions numériques, dont Chrismaney et Chez-Vous. Cette double expérience me permet de comprendre à la fois les besoins des utilisateurs et les enjeux de réalisation d’un outil informatique.</p>
+            <div className="mt-9 grid grid-cols-2 gap-3 sm:grid-cols-3">
+              {[["2+","années d’expérience"],["3","projets fonctionnels"],["1","SaaS en production"]].map(([v,l])=><div key={l} className="rounded-2xl border border-white/10 bg-white/[.03] p-5"><p className="text-3xl font-semibold text-violet-300">{v}</p><p className="mt-1 text-xs leading-5 text-slate-500">{l}</p></div>)}
             </div>
-          ))}
-        </div>
-      </section>
-
-      {/* A PROPOS */}
-      <section id="apropos" className="max-w-6xl mx-auto px-6 py-20 grid md:grid-cols-2 gap-14 items-start">
-        <div>
-          <SectionEyebrow>Qui je suis</SectionEyebrow>
-          <h2 className="text-3xl font-semibold tracking-tight mb-6">À propos</h2>
-          <p className="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
-            Informaticien diplômé en Génie Logiciel, je conçois des applications de gestion et des
-            plateformes SaaS depuis plusieurs années — du support applicatif jusqu'à l'architecture
-            complète d'un produit. J'ai fondé Chrismaney après avoir constaté, sur le terrain, à quel
-            point les communautés religieuses manquaient d'outils numériques adaptés à leur réalité.
-          </p>
-          <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
-            Rigoureux, autonome et orienté solutions, j'aime transformer un besoin concret en un
-            logiciel simple à utiliser — et à maintenir.
-          </p>
-        </div>
-        <div className="grid grid-cols-2 gap-4">
-          {stats.map((s) => (
-            <div key={s.label} className="rounded-2xl border border-slate-200 dark:border-white/10 p-6 bg-white dark:bg-white/[0.02]">
-              <p className="text-3xl font-semibold bg-gradient-to-r from-indigo-500 to-violet-500 bg-clip-text text-transparent">
-                {s.value}
-              </p>
-              <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">{s.label}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* STACK */}
-      <section id="stack" className="max-w-6xl mx-auto px-6 py-20">
-        <SectionEyebrow>Expertise</SectionEyebrow>
-        <h2 className="text-3xl font-semibold tracking-tight mb-2">Stack technique</h2>
-        <p className="text-sm text-slate-500 dark:text-slate-400 mb-12">
-          Les technologies avec lesquelles je construis Chrismaney et mes projets clients au quotidien.
-        </p>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {STACK.map((cat) => (
-            <div key={cat.title} className="rounded-2xl border border-slate-200 dark:border-white/10 p-6 bg-white dark:bg-white/[0.02]">
-              <h3 className="font-semibold mb-4 text-sm text-indigo-500 dark:text-indigo-400">{cat.title}</h3>
-              <ul className="space-y-2.5">
-                {cat.items.map((it) => (
-                  <li key={it} className="text-sm text-slate-600 dark:text-slate-300 flex items-center gap-2">
-                    <ChevronRight className="w-3.5 h-3.5 text-indigo-400 shrink-0" />
-                    {it}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* CHRISMANEY */}
-      <section id="chrismaney" className="relative py-24 my-8 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-indigo-600 via-violet-600 to-indigo-700" />
-        <div className="relative max-w-6xl mx-auto px-6 text-white">
-          <span className="inline-flex items-center gap-2 text-xs font-medium bg-white/15 px-3 py-1.5 rounded-full mb-6">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-300 animate-pulse" />
-            En ligne et en croissance
-          </span>
-          <h2 className="text-3xl md:text-4xl font-semibold tracking-tight mb-4 max-w-xl">
-            Le logiciel de gestion tout-en-un pour votre église
-          </h2>
-          <p className="text-indigo-100 max-w-xl mb-12 leading-relaxed">
-            Chrismaney est une plateforme SaaS moderne conçue pour les communautés religieuses :
-            gestion des membres, des groupes, des événements et des dons, réunis dans un espace
-            simple et accessible à tous.
-          </p>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {CHRISMANEY_FEATURES.map((f) => (
-              <div key={f.title} className="rounded-xl bg-white/10 border border-white/15 p-5 backdrop-blur-sm">
-                <f.icon className="w-5 h-5 mb-3 text-white" />
-                <h3 className="font-medium text-sm mb-1.5">{f.title}</h3>
-                <p className="text-xs text-indigo-100/90 leading-relaxed">{f.text}</p>
-              </div>
-            ))}
           </div>
         </div>
       </section>
 
-      {/* EXPERIENCE */}
-      <section id="experience" className="max-w-6xl mx-auto px-6 py-20">
-        <SectionEyebrow>Parcours</SectionEyebrow>
-        <h2 className="text-3xl font-semibold tracking-tight mb-12">Expérience professionnelle</h2>
-        <div className="space-y-0">
-          {EXPERIENCE.map((e, i) => (
-            <div key={e.role} className="grid md:grid-cols-[160px_1fr] gap-4 md:gap-8 py-6 border-t border-slate-200 dark:border-white/10 first:border-t-0">
-              <p className="text-sm text-slate-500 dark:text-slate-400">{e.period}</p>
-              <div>
-                <h3 className="font-semibold">{e.role}</h3>
-                <p className="text-sm text-indigo-500 dark:text-indigo-400 mb-2">{e.org}</p>
-                <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">{e.text}</p>
-              </div>
-            </div>
-          ))}
+      <section id="competences" className="relative z-10 mx-auto max-w-7xl px-5 py-24 sm:px-8">
+        <Eyebrow>Compétences</Eyebrow><h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">Mes outils de développement</h2><p className="mt-4 max-w-2xl leading-7 text-slate-400">Les technologies et méthodes que j’utilise dans mes projets et mes activités informatiques.</p>
+        <div className="mt-12 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          {skills.map(({title,icon:Icon,items})=><article key={title} className="rounded-2xl border border-white/10 bg-gradient-to-b from-white/[.055] to-white/[.02] p-6 transition hover:-translate-y-1 hover:border-violet-400/30"><div className="mb-5 flex h-11 w-11 items-center justify-center rounded-xl bg-violet-500/15 text-violet-300"><Icon size={21}/></div><h3 className="font-semibold">{title}</h3><ul className="mt-5 space-y-3">{items.map(item=><li key={item} className="flex items-center gap-2 text-sm text-slate-400"><span className="h-1.5 w-1.5 rounded-full bg-violet-400"/>{item}</li>)}</ul></article>)}
+        </div>
+        <p className="mt-6 text-xs text-slate-600">Cybersécurité et IoT : domaines d’intérêt et d’apprentissage, non présentés comme des spécialisations acquises.</p>
+      </section>
+
+      <section id="experience" className="relative z-10 border-y border-white/[.06] bg-white/[.015]">
+        <div className="mx-auto max-w-7xl px-5 py-24 sm:px-8"><Eyebrow>Parcours professionnel</Eyebrow><h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">Expérience</h2>
+          <div className="mt-12 space-y-0">{experiences.map((item,i)=><article key={item.role+item.period} className="grid gap-4 border-t border-white/10 py-8 md:grid-cols-[230px_1fr] md:gap-12"><p className="text-sm text-violet-300">{item.period}</p><div><h3 className="text-lg font-semibold">{item.role}</h3><p className="mt-1 text-sm text-slate-500">{item.company}</p><ul className="mt-4 space-y-2">{item.points.map(point=><li key={point} className="flex gap-3 text-sm leading-6 text-slate-400"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-violet-400"/>{point}</li>)}</ul></div></article>)}</div>
         </div>
       </section>
 
-      {/* PROJETS */}
-      <section id="projets" className="max-w-6xl mx-auto px-6 py-20">
-        <SectionEyebrow>Réalisations</SectionEyebrow>
-        <h2 className="text-3xl font-semibold tracking-tight mb-12">Projets</h2>
-        <div className="grid md:grid-cols-2 gap-6">
-          {PROJECTS.map((p) => (
-            <div key={p.title} className="rounded-2xl border border-slate-200 dark:border-white/10 p-7 bg-white dark:bg-white/[0.02] hover:border-indigo-300 dark:hover:border-indigo-500/50 transition-colors">
-              <span className="text-xs font-medium text-indigo-500 dark:text-indigo-400 uppercase tracking-wide">{p.tag}</span>
-              <h3 className="font-semibold text-lg mt-2 mb-2">{p.title}</h3>
-              <p className="text-sm text-slate-600 dark:text-slate-400 mb-4 leading-relaxed">{p.text}</p>
-              <div className="flex flex-wrap gap-2">
-                {p.stack.map((s) => (
-                  <span key={s} className="text-xs px-2.5 py-1 rounded-full bg-slate-100 dark:bg-white/10 text-slate-600 dark:text-slate-300">
-                    {s}
-                  </span>
-                ))}
-              </div>
+      <section id="projets" className="relative z-10 mx-auto max-w-7xl px-5 py-24 sm:px-8">
+        <Eyebrow>Réalisations sélectionnées</Eyebrow><h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">Des projets concrets, de l’idée à l’application.</h2><p className="mt-4 max-w-2xl leading-7 text-slate-400">Trois réalisations qui illustrent mon expérience en développement d’applications web et de solutions de gestion.</p>
+        <div className="mt-12 grid gap-6 lg:grid-cols-2">
+          {projects.map(p=><article key={p.number} className={`group overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-white/[.06] to-white/[.015] transition hover:border-violet-400/30 ${p.featured?"lg:col-span-2":""}`}>
+            <div className="grid gap-3 bg-black/20 p-3 sm:grid-cols-2">
+              {p.images.map((image,i)=><div key={image.src} className={`overflow-hidden rounded-2xl border border-white/10 bg-[#11111d] ${p.featured && i===0 ? "sm:col-span-2" : ""}`}>
+                <img src={image.src} alt={image.alt} loading="lazy" className={`w-full object-cover object-top transition duration-500 group-hover:scale-[1.015] ${p.featured && i===0 ? "max-h-[390px]" : "max-h-[270px]"}`} />
+              </div>)}
             </div>
-          ))}
+            <div className="p-7 sm:p-9">
+              <div className="flex items-start justify-between gap-4"><span className="text-xs font-semibold tracking-[.18em] text-violet-300">{p.number} / {p.category}</span>{p.url&&<a href={p.url} target="_blank" rel="noreferrer" aria-label={`Ouvrir ${p.title}`} className="rounded-full border border-white/10 p-2 text-slate-400 transition group-hover:border-violet-300/40 group-hover:text-violet-200"><ExternalLink size={17}/></a>}</div>
+              <h3 className="mt-5 text-2xl font-semibold sm:text-3xl">{p.title}</h3>
+              <p className="mt-3 max-w-3xl leading-7 text-slate-400">{p.description}</p>
+              <p className="mt-3 text-sm text-slate-300"><span className="text-slate-500">Mon rôle :</span> {p.role}</p>
+              <div className="mt-5 flex flex-wrap gap-2">{p.stack.map(s=><span key={s} className="rounded-full border border-white/10 bg-white/[.04] px-3 py-1.5 text-xs text-slate-300">{s}</span>)}</div>
+              {p.url&&<a href={p.url} target="_blank" rel="noreferrer" className="mt-6 inline-flex items-center text-sm font-semibold text-violet-300 transition hover:text-white">{p.cta}<ArrowUpRight size={17} className="ml-2"/></a>}
+            </div>
+          </article>)}
         </div>
+        <p className="mt-5 text-xs leading-6 text-slate-600">Les interfaces présentées sont des captures de démonstration. Certaines données de comptes ont été masquées pour préserver la confidentialité.</p>
       </section>
 
-      {/* CONTACT */}
-      <section id="contact" className="max-w-6xl mx-auto px-6 py-20 grid md:grid-cols-2 gap-14">
-        <div>
-          <SectionEyebrow>Parlons-en</SectionEyebrow>
-          <h2 className="text-3xl font-semibold tracking-tight mb-6">Contact</h2>
-          <p className="text-slate-600 dark:text-slate-300 mb-8 leading-relaxed max-w-sm">
-            Un projet en tête ? Une question sur Chrismaney ? Écrivez-moi, je réponds rapidement.
-          </p>
-          <div className="space-y-4 text-sm">
-            <a href="mailto:gchrisevan7@gmail.com" className="flex items-center gap-3 text-slate-600 dark:text-slate-300 hover:text-indigo-500 dark:hover:text-indigo-400">
-              <Mail className="w-4 h-4" /> gchrisevan7@gmail.com
-            </a>
-            <a href="tel:+2250709255562" className="flex items-center gap-3 text-slate-600 dark:text-slate-300 hover:text-indigo-500 dark:hover:text-indigo-400">
-              <Phone className="w-4 h-4" /> 07 09 25 55 62
-            </a>
-            <p className="flex items-center gap-3 text-slate-600 dark:text-slate-300">
-              <MapPin className="w-4 h-4" /> Abidjan, Côte d'Ivoire
-            </p>
-          </div>
-          <div className="flex items-center gap-3 mt-8">
-            <a
-              href="https://www.linkedin.com/in/chris-evan-gnaor%C3%A9-b23064201"
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 text-sm rounded-full border border-slate-300 dark:border-white/20 px-4 py-2 hover:border-indigo-400 dark:hover:border-indigo-400 transition-colors"
-            >
-              <Linkedin className="w-4 h-4" /> LinkedIn <ExternalLink className="w-3 h-3" />
-            </a>
-            <a
-              href="https://github.com"
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 text-sm rounded-full border border-slate-300 dark:border-white/20 px-4 py-2 hover:border-indigo-400 dark:hover:border-indigo-400 transition-colors"
-            >
-              <Github className="w-4 h-4" /> GitHub <ExternalLink className="w-3 h-3" />
-            </a>
-          </div>
-        </div>
+      <section id="formation" className="relative z-10 border-y border-white/[.06] bg-white/[.015]">
+        <div className="mx-auto grid max-w-7xl gap-8 px-5 py-20 sm:px-8 md:grid-cols-[.7fr_1.3fr]"><div><Eyebrow>Formation</Eyebrow><h2 className="text-3xl font-semibold">Parcours académique</h2></div><div className="rounded-2xl border border-white/10 bg-white/[.03] p-7"><div className="flex items-start gap-4"><div className="rounded-xl bg-violet-500/15 p-3 text-violet-300"><GraduationCap size={23}/></div><div><h3 className="text-lg font-semibold">Licence en Génie Logiciel</h3><p className="mt-2 text-sm leading-6 text-slate-400">Université Internationale de Yamoussoukro · 2022</p><p className="mt-2 text-sm leading-6 text-slate-400">Formation universitaire en conception, développement et maintenance de logiciels.</p></div></div></div></div>
+      </section>
 
-        <form onSubmit={handleSubmit} className="rounded-2xl border border-slate-200 dark:border-white/10 p-7 bg-white dark:bg-white/[0.02]">
-          {sent ? (
-            <div className="h-full flex flex-col items-center justify-center text-center py-10">
-              <div className="w-12 h-12 rounded-full bg-gradient-to-br from-indigo-500 to-violet-500 flex items-center justify-center mb-4">
-                <Mail className="w-5 h-5 text-white" />
-              </div>
-              <p className="font-medium mb-1">Message envoyé</p>
-              <p className="text-sm text-slate-500 dark:text-slate-400">Je reviens vers vous très vite.</p>
-            </div>
-          ) : (
-            <>
-              <label className="block text-sm font-medium mb-1.5" htmlFor="email">Email</label>
-              <input
-  id="email"
-  name="email"
-  type="email"
-  required
-  value={form.email}
-  onChange={(e) => setForm({ ...form, email: e.target.value })}
-  placeholder="votre@email.com"
-  className="w-full rounded-lg border border-slate-300 dark:border-white/15 bg-transparent px-4 py-2.5 text-sm mb-5 focus:outline-none focus:ring-2 focus:ring-indigo-400"
-/>
-              <label className="block text-sm font-medium mb-1.5" htmlFor="message">Message</label>
-              <textarea
-  id="message"
-  name="message"
-  required
-  rows={5}
-  value={form.message}
-  onChange={(e) => setForm({ ...form, message: e.target.value })}
-  placeholder="Parlez-moi de votre projet..."
-  className="w-full rounded-lg border border-slate-300 dark:border-white/15 bg-transparent px-4 py-2.5 text-sm mb-6 focus:outline-none focus:ring-2 focus:ring-indigo-400 resize-none"
-/>
-              <button
-                type="submit"
-                className="w-full rounded-full bg-gradient-to-r from-indigo-500 to-violet-500 text-white py-3 text-sm font-medium hover:opacity-90 transition-opacity"
-              >
-                Envoyer le message
-              </button>
-            </>
-          )}
+      <section id="contact" className="relative z-10 mx-auto grid max-w-7xl gap-12 px-5 py-24 sm:px-8 lg:grid-cols-[.9fr_1.1fr]">
+        <div><Eyebrow>Entrons en contact</Eyebrow><h2 className="max-w-lg text-3xl font-semibold tracking-tight sm:text-4xl">Vous avez un projet ou une opportunité ?</h2><p className="mt-5 max-w-md leading-7 text-slate-400">Je suis disponible pour échanger autour de projets de développement, d’applications métier et d’opportunités professionnelles.</p>
+          <div className="mt-9 space-y-5 text-sm text-slate-300"><a href="mailto:gchrisevan7@gmail.com" className="flex items-center gap-3 transition hover:text-violet-300"><Mail className="text-violet-300" size={18}/>gchrisevan7@gmail.com</a><a href="tel:+2250709255562" className="flex items-center gap-3 transition hover:text-violet-300"><Phone className="text-violet-300" size={18}/>07 09 25 55 62</a><p className="flex items-center gap-3"><MapPin className="text-violet-300" size={18}/>Abidjan, Côte d’Ivoire</p></div>
+          <div className="mt-8 flex gap-3"><a href="https://github.com/gchrisevan" target="_blank" rel="noreferrer" className="rounded-full border border-white/10 p-3 text-slate-400 transition hover:border-violet-300/40 hover:text-violet-200"><Github size={18}/></a><a href="https://www.linkedin.com/in/chris-evan-gnaor%C3%A9-b23064201" target="_blank" rel="noreferrer" className="rounded-full border border-white/10 p-3 text-slate-400 transition hover:border-violet-300/40 hover:text-violet-200"><Linkedin size={18}/></a></div>
+        </div>
+        <form onSubmit={handleSubmit} className="rounded-3xl border border-white/10 bg-white/[.035] p-6 sm:p-8">
+          {sent ? <div className="py-12 text-center"><div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-emerald-400/10 text-emerald-300"><Mail/></div><h3 className="mt-4 font-semibold">Message envoyé</h3><p className="mt-2 text-sm text-slate-400">Merci pour votre message. Je vous répondrai dès que possible.</p></div> : <>
+            <label htmlFor="name" className="mb-2 block text-sm text-slate-300">Votre nom</label><input id="name" name="name" required placeholder="Nom et prénom" className="mb-5 w-full rounded-xl border border-white/10 bg-[#090914] px-4 py-3 text-sm outline-none transition placeholder:text-slate-600 focus:border-violet-400/60"/>
+            <label htmlFor="email" className="mb-2 block text-sm text-slate-300">Votre adresse email</label><input id="email" name="email" type="email" required placeholder="nom@exemple.com" className="mb-5 w-full rounded-xl border border-white/10 bg-[#090914] px-4 py-3 text-sm outline-none transition placeholder:text-slate-600 focus:border-violet-400/60"/>
+            <label htmlFor="message" className="mb-2 block text-sm text-slate-300">Votre message</label><textarea id="message" name="message" required rows={5} placeholder="Parlez-moi de votre besoin..." className="mb-5 w-full resize-y rounded-xl border border-white/10 bg-[#090914] px-4 py-3 text-sm outline-none transition placeholder:text-slate-600 focus:border-violet-400/60"/>
+            {error&&<p role="alert" className="mb-4 text-sm text-rose-300">L’envoi a échoué. Vous pouvez m’écrire directement par email.</p>}
+            <button disabled={sending} className="inline-flex w-full items-center justify-center rounded-full bg-gradient-to-r from-violet-600 to-indigo-600 px-6 py-3.5 text-sm font-semibold transition hover:brightness-110 disabled:opacity-60">{sending?"Envoi en cours…":"Envoyer le message"}<ArrowRight size={16} className="ml-2"/></button>
+          </>}
         </form>
       </section>
 
-      <footer className="border-t border-slate-200 dark:border-white/10 py-8 text-center text-sm text-slate-500 dark:text-slate-400">
-        © {new Date().getFullYear()} GNAORE Chris Evan Amoa — Chrismaney
-      </footer>
-    </div>
-  );
-}
+      <footer className="relative z-10 border-t border-white/[.07] px-5 py-8 text-center text-xs text-slate-600">© {new Date().getFullYear()} GNAORE Chris Evan Amoa — Développeur Web & Logiciel</footer>
 
